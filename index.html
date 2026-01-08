@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Resolution Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="top">
+      <h1>Resolution Tracker</h1>
+      <div class="controls">
+        <input id="search" placeholder="Search resolutions..." />
+        <button id="exportBtn">Export</button>
+        <input id="importFile" type="file" accept="application/json" />
+      </div>
+    </header>
+
+    <section class="add-section">
+      <input id="newTitle" placeholder="New resolution title" />
+      <input id="newContent" placeholder="Optional description" />
+      <button id="addBtn">Add Resolution</button>
+    </section>
+
+    <section id="list" class="list"></section>
+
+    <template id="resolution-template">
+      <div class="resolution">
+        <div class="left">
+          <input class="complete" type="checkbox" />
+        </div>
+        <div class="center">
+          <div class="title-row">
+            <span class="title"></span>
+            <button class="fav">★</button>
+          </div>
+          <div class="progress"><div class="bar"></div></div>
+        </div>
+        <div class="right">
+          <button class="up">▲</button>
+          <button class="down">▼</button>
+          <button class="open">Details</button>
+        </div>
+      </div>
+    </template>
+
+    <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-content">
+        <button id="closeModal">Close</button>
+        <h2 id="modalTitle"></h2>
+        <textarea id="modalContent" placeholder="Notes or content"></textarea>
+        <section class="subtasks">
+          <h3>Subtasks</h3>
+          <div class="sub-add">
+            <input id="subTitle" placeholder="Subtask title" />
+            <button id="addSub">Add Subtask</button>
+          </div>
+          <ul id="subList"></ul>
+        </section>
+        <button id="deleteResolution" class="danger">Delete Resolution</button>
+      </div>
+    </div>
+
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
